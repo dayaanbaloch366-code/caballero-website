@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>All Products - Caballero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF3E80;
+            --secondary: #00D4FF;
+            --accent: #FFD700;
+            --accent2: #9C27B0;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient2: linear-gradient(135deg, var(--accent2), var(--secondary));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon { 
+            margin-right: 8px; 
+            font-size: 1.6rem; 
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-icons a {
+            font-size: 1.2rem;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 120px 0 40px;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .products-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .sort-select, .view-select {
+            padding: 10px 15px;
+            border: 2px solid #eee;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .view-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .view-btn.active, .view-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .products-grid.list-view {
+            grid-template-columns: 1fr;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .product-card.list-view {
+            display: flex;
+            height: 180px;
+        }
+
+        .product-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-card.list-view .product-img {
+            height: 100%;
+            width: 180px;
+            flex-shrink: 0;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition-slow);
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-card.list-view .product-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-price .old-price {
+            font-size: 0.85rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-small {
+            padding: 8px 15px;
+            font-size: 0.8rem;
+        }
+
+        .btn-large {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 8px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #eee;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .page-btn.active, .page-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 60px 0 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .payment-methods i {
+            font-size: 1.8rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .payment-methods i:hover {
+            opacity: 1;
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+
+        /* Tablets and smaller laptops */
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* Tablets and large phones */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-heavy);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-icons {
+                gap: 12px;
+            }
+            
+            .page-header {
+                padding: 100px 0 30px;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .products-section {
+                padding: 40px 0;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .products-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .product-card.list-view {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .product-card.list-view .product-img {
+                width: 100%;
+                height: 220px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.3rem;
+            }
+            
+            .navbar {
+                padding: 12px 0;
+            }
+            
+            .page-header {
+                padding: 90px 0 25px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .products-section {
+                padding: 30px 0;
+            }
+            
+            .products-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .products-controls {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .sort-select, .view-select {
+                width: 100%;
+                max-width: 200px;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .product-img {
+                height: 200px;
+            }
+            
+            .product-info {
+                padding: 15px;
+            }
+            
+            .product-title {
+                font-size: 1rem;
+            }
+            
+            .product-price {
+                font-size: 1rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .btn, .btn-small, .btn-large {
+                width: 100%;
+                text-align: center;
+                padding: 10px 15px;
+                font-size: 0.85rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .products-grid {
+                gap: 15px;
+            }
+            
+            .product-img {
+                height: 180px;
+            }
+            
+            .product-card.list-view .product-img {
+                height: 180px;
+            }
+            
+            .product-info {
+                padding: 12px;
+            }
+            
+            .view-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Emergency fixes for very small screens */
+        @media (max-width: 350px) {
+            body {
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .nav-icons a {
+                font-size: 1rem;
+            }
+            
+            .cart-count {
+                width: 16px;
+                height: 16px;
+                font-size: 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .product-img {
+                height: 160px;
+            }
+            
+            .product-card.list-view .product-img {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo"><i class="fas fa-crown logo-icon"></i>CABALLERO</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html" class="active">Products</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="cart-count">0</span></a>
+                </div>
+                
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Collection</h1>
+            <p>Discover our vibrant collection of premium T-shirts and Drop Shoulder Shirts</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-header">
+                <h2>All Products</h2>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">
+                        <img src="images/product1.jpg" alt="Caballero Human Edition">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Caballero Human Edition</h3>
+                        <div class="product-price">
+                            Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product1.html" class="btn btn-small">View Details</a> 
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge">Bestseller</div>
+                    <div class="product-img">
+                        <img src="images/product2.jpg" alt="The High Roller Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The High Roller Tee</h3>
+                        <div class="product-price">
+                            Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product2.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">Bestseller</div>
+                    <div class="product-img">
+                        <img src="images/product3.jpg" alt="The Hustle Oversized Crop">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Hustle Oversized Crop</h3>
+                        <div class="product-price">
+                            Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product3.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">
+                        <img src="images/product4.jpg" alt="The Ripple Effect Equality Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Ripple Effect Equality Tee</h3>
+                        <div class="product-price">
+                            Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product4.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-img">
+                        <img src="images/product5.jpg" alt="The White Canvas Drop Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The White Canvas Drop Shoulder Tee</h3>
+                        <div class="product-price">Rs. 1,599 <span class="old-price">Rs. 1,699</span></div>
+                        <div class="product-actions">
+                            <a href="product5.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product6.jpg" alt="Samurai Splatter Graphic">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Samurai Drop Shoulder Tee</h3>
+                        <div class="product-price">
+                            Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product6.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product7.jpg" alt="The Dark Rose Oversize Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Dark Rose Drop Shoulder Tee</h3>
+                        <div class="product-price">
+                            Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product7.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product8.jpg" alt="The Ascent Wings Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Ascent Wings Tee</h3>
+                        <div class="product-price">
+                            Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product8.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Product 9 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product9.jpg" alt="Gongxi Oversize Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Gongxi Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product9.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 10 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product10.jpg" alt="Savage Mode Drop Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Savage Mode Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        
+                        <div class="product-actions">
+                            <a href="product10.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 11 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product11.jpg" alt="Outer Space Traveler Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Outer Space Traveler Tee</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+
+                        <div class="product-actions">
+                            <a href="product11.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 12-->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product12.jpg" alt="The Lunar Voyager Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Lunar Voyager Tee</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product12.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 13  -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product13.jpg" alt="Caballero Inspiration T-Shirt">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">Caballero Inspiration T-Shirt</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product13.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 14 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product14.jpg" alt="Green Tee 2">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Holy Spirit Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product14.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 15 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product15.jpg" alt="The Ukiyo Wave Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Ukiyo Wave Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product15.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 16 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product16.jpg" alt="The Certified Perfect Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Certified Perfect Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product16.html" class="btn btn-small">View Details</a>
+                             <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 17 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product17.jpg" alt="The Pro-Fessional Distortion Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Pro-Fessional Distortion Tee</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product17.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 18 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product18.jpg" alt="The Grizzly Street Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Grizzly Street Drop Shoulder Tee</h3>
+                        <div class="product-price">
+        Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product18.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 19 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product19.jpg" alt="The Peace Seeker Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Peace Seeker Tee</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product19.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                <!-- Product 20 -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/product20.jpg" alt="Black Tee">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">The Mock Up Black Tee</h3>
+                        <div class="product-price">
+        Rs. 1,499 <span class="old-price">Rs. 1,599</span>
+    </div>
+                        <div class="product-actions">
+                            <a href="product20.html" class="btn btn-small">View Details</a>
+                            <button class="btn btn-large add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continue with remaining products... -->
+            </div>
+            
+        
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Caballero</h3>
+                    <p>Expressing your colorful style with premium T-shirts and drop shoulder shirts. Quality, creativity, and comfort in every thread.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1HthQ8ye9J/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/caballero_era?igsh=cW9rOGltOTZkbzB4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="product.html">T-Shirts</a></li>
+                        <li><a href="product.html">Drop Shoulder Shirts</a></li>
+                        <li><a href="product.html">New Arrivals</a></li>
+                        <li><a href="product.html">Best Sellers</a></li>
+                        <li><a href="product.html">Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="index.html#faq">Shipping Policy</a></li>
+                        <li><a href="index.html#faq">Returns & Exchanges</a></li>
+                        <li><a href="index.html#faq">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fab fa-whatsapp"></i> +92 337-2429808</li>
+                        <li><i class="fas fa-envelope"></i>caballero.eraa@gmail.com</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1HthQ8ye9J/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/caballero_era?igsh=cW9rOGltOTZkbzB4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Caballero. All rights reserved.</p>
+                    <i class="fas fa-mobile-alt"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const hamburgerIcon = hamburger?.querySelector('i');
+        
+        if (hamburger && hamburgerIcon) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburgerIcon.classList.toggle('fa-bars');
+                hamburgerIcon.classList.toggle('fa-times');
+            });
+        }
+        
+        // View Toggle (Grid/List)
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const productsGrid = document.getElementById('productsGrid');
+        
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const view = btn.getAttribute('data-view');
+                if (view === 'list') {
+                    productsGrid.classList.add('list-view');
+                } else {
+                    productsGrid.classList.remove('list-view');
+                }
+            });
+        });
+        
+        // Pagination
+        const pageBtns = document.querySelectorAll('.page-btn');
+        
+        pageBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                pageBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                // In a real app, you would load the corresponding page of products
+            });
+        });
+
+        // Cart functionality
+        const cartCount = document.querySelector('.cart-count');
+        const addToCartBtns = document.querySelectorAll('.add-to-cart');
+
+        // Initialize cart from localStorage
+        function initCart() {
+            const cart = JSON.parse(localStorage.getItem("cart")) || [];
+            const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Add to cart functionality
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const productCard = btn.closest(".product-card");
+                const productName = productCard.querySelector(".product-title").textContent;
+                const productPrice = parseFloat(productCard.querySelector(".product-price").textContent.replace("Rs. ", "").replace(",", ""));
+                const productImage = productCard.querySelector("img").src;
+
+                // Add product to cart (localStorage)
+                let cart = JSON.parse(localStorage.getItem("cart")) || [];
+                const existing = cart.find(item => item.name === productName);
+
+                if (existing) {
+                    existing.quantity++;
+                } else {
+                    cart.push({ 
+                        name: productName, 
+                        price: productPrice, 
+                        quantity: 1,
+                        image: productImage
+                    });
+                }
+
+                localStorage.setItem("cart", JSON.stringify(cart));
+
+                // Update counter
+                initCart();
+
+                // Button feedback
+                const originalText = btn.textContent;
+                btn.textContent = "✓ Added!";
+                btn.style.background = "var(--accent2)";
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = "";
+                }, 1500);
+            });
+        });
+
+        // Initialize cart on page load
+        document.addEventListener('DOMContentLoaded', initCart);
+    </script>
+</body>
+</html>

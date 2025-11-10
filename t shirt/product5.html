@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Ripple Effect Equality Tee - Caballero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF3E80;
+            --secondary: #00D4FF;
+            --accent: #FFD700;
+            --accent2: #9C27B0;
+            --dark: #1A1A2E;
+            --light: #F5F5F5;
+            --text: #333333;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --gradient2: linear-gradient(135deg, var(--accent2), var(--secondary));
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s ease;
+            --transition-slow: all 0.5s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-large {
+            padding: 15px 35px;
+            font-size: 1rem;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon { 
+            margin-right: 8px; 
+            font-size: 1.6rem; 
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-icons a {
+            font-size: 1.2rem;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-icons a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-weight: bold;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 1001;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 100px 0 25px;
+            background-color: #f9f9f9;
+        }
+
+        .breadcrumb-content {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .breadcrumb-content a {
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .breadcrumb-content a:hover {
+            color: var(--dark);
+        }
+
+        .breadcrumb-content span {
+            color: #999;
+        }
+
+        /* Product Detail Section */
+        .product-detail {
+            padding: 40px 0 80px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .product-gallery {
+            position: relative;
+        }
+
+        .main-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: auto;
+            transition: var(--transition-slow);
+        }
+
+        .thumbnail-gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .thumbnail {
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .thumbnail.active, .thumbnail:hover {
+            border-color: var(--primary);
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 0;
+        }
+
+        .product-info h1 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .old-price {
+            font-size: 1.1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 8px;
+        }
+
+        .stars {
+            color: var(--accent);
+        }
+
+        .review-count {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        .product-description {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .product-options {
+            margin-bottom: 25px;
+        }
+
+        .option-group {
+            margin-bottom: 18px;
+        }
+
+        .option-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .size-option {
+            padding: 8px 12px;
+            border: 2px solid #eee;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .size-option.active, .size-option:hover {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .size-option.disabled {
+            position: relative;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .size-option.disabled:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg, 
+                transparent, 
+                transparent 3px, 
+                #f00 3px, 
+                #f00 4px
+            );
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 2px solid #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background: #f9f9f9;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-input {
+            width: 50px;
+            height: 35px;
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .add-to-cart {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .wishlist-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f9f9f9;
+            border: 2px solid #eee;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .wishlist-btn:hover, .wishlist-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .product-meta {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            min-width: 100px;
+        }
+
+        /* Pop-up Notification */
+        .popup-notification {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-heavy);
+            z-index: 10000;
+            animation: slideInRight 0.3s ease, slideOutRight 0.3s ease 2.7s;
+            font-weight: 600;
+            max-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #c0392b;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        /* Product Tabs */
+        .product-tabs {
+            margin-top: 60px;
+            grid-column: 1 / -1;
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .tab-content p {
+            margin-bottom: 12px;
+            line-height: 1.7;
+        }
+
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .specs-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        .specs-table td {
+            padding: 12px 8px;
+            font-size: 0.9rem;
+        }
+
+        .specs-table td:first-child {
+            font-weight: 600;
+            width: 30%;
+        }
+
+        .reviews-list {
+            margin-top: 25px;
+        }
+
+        .review-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .review-author {
+            font-weight: 600;
+        }
+
+        .review-date {
+            color: #777;
+            font-size: 0.85rem;
+        }
+
+        .review-rating {
+            margin-bottom: 8px;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 60px 0 25px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gradient);
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .payment-methods i {
+            font-size: 1.8rem;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .payment-methods i:hover {
+            opacity: 1;
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+
+        /* Tablets and smaller laptops */
+        @media (max-width: 992px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* Tablets and large phones */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: var(--transition);
+                box-shadow: var(--shadow-heavy);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-icons {
+                gap: 12px;
+            }
+            
+            .breadcrumb {
+                padding: 90px 0 20px;
+            }
+            
+            .product-detail {
+                padding: 30px 0 60px;
+            }
+            
+            .thumbnail-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .thumbnail img {
+                height: 70px;
+            }
+            
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+            
+            .product-price {
+                font-size: 1.3rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .add-to-cart {
+                min-width: 100%;
+            }
+            
+            .tabs-header {
+                flex-direction: column;
+            }
+            
+            .tab-btn {
+                text-align: left;
+                border-bottom: 1px solid #eee;
+                padding: 15px 20px;
+            }
+            
+            .tab-btn.active::after {
+                display: none;
+            }
+            
+            .popup-notification {
+                top: 100px;
+                right: 15px;
+                left: 15px;
+                max-width: none;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo-icon {
+                font-size: 1.3rem;
+            }
+            
+            .navbar {
+                padding: 12px 0;
+            }
+            
+            .breadcrumb {
+                padding: 80px 0 15px;
+            }
+            
+            .breadcrumb-content {
+                font-size: 0.85rem;
+            }
+            
+            .product-detail {
+                padding: 25px 0 50px;
+            }
+            
+            .product-info h1 {
+                font-size: 1.6rem;
+            }
+            
+            .product-price {
+                font-size: 1.2rem;
+            }
+            
+            .quantity-selector {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .meta-item {
+                flex-direction: column;
+                gap: 2px;
+            }
+            
+            .meta-label {
+                min-width: auto;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 12px;
+            }
+            
+            .thumbnail-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .thumbnail img {
+                height: 60px;
+            }
+            
+            .product-info h1 {
+                font-size: 1.4rem;
+            }
+            
+            .size-options {
+                justify-content: center;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.85rem;
+            }
+            
+            .btn-large {
+                padding: 12px 25px;
+            }
+        }
+
+        /* Emergency fixes for very small screens */
+        @media (max-width: 350px) {
+            body {
+                font-size: 14px;
+            }
+            
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .nav-icons a {
+                font-size: 1rem;
+            }
+            
+            .cart-count {
+                width: 16px;
+                height: 16px;
+                font-size: 10px;
+            }
+            
+            .product-info h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+  
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo"><i class="fas fa-crown logo-icon"></i>CABALLERO</a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="product.html">Products</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#testimonials">Testimonials</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+                
+                <div class="nav-icons">
+                    <a href="cart.html"><i class="fas fa-shopping-bag"></i><span class="cart-count" id="cart-count">0</span></a>
+                </div>
+                
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+     <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-content">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="product.html">Products</a>
+                <span>/</span>
+                <span>The White Canvas Drop Tee</span>
+            </div>
+        </div>
+    </section>
+
+   <!-- Product Detail Section -->
+<section class="product-detail">
+  <div class="container">
+    <div class="product-container">
+      <div class="product-gallery">
+        <div class="product-badge">New</div>
+        <div class="main-image">
+          <img id="main-product-image" src="images/product5.jpg" alt="Blue Tee">
+        </div>
+        <div class="thumbnail-gallery">
+          <div class="thumbnail active" data-image="images/product5.jpg">
+            <img src="images/product5.jpg" alt="Blue Tee Front">
+          </div>
+          <div class="thumbnail" data-image="images/white4.jpg">
+            <img src="images/white4.jpg" alt="Blue Tee Design">
+          </div>
+          <div class="thumbnail" data-image="images/white5.jpg">
+            <img src="images/white5.jpg" alt="Blue Tee Design">
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1>The White Canvas Drop Tee</h1>
+
+        <div class="product-rating">
+          <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+
+        <div class="product-price">
+          Rs. 1,599 <span class="old-price">Rs. 1,699</span>
+        </div>
+
+        <p class="product-description">
+          Clean look, street impact. The White Canvas Drop Tee is cut in a relaxed oversized fit in crisp white cotton. The back features a bold, brown, brush-stroke graphic of "STREET!" with a subtle "MODERN CLOTHING ESTD 2026" tagline below it.
+        </p>
+
+        <div class="product-options">
+          <div class="option-group">
+            <span class="option-label">Size:</span>
+            <div class="size-options">
+              <div class="size-option disabled">XS</div>
+              <div class="size-option disabled">S</div>
+              <div class="size-option active">M</div>
+              <div class="size-option">L</div>
+              <div class="size-option disabled">XL</div>
+              <div class="size-option disabled">XXL</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quantity-selector">
+          <span class="quantity-label">Quantity:</span>
+          <div class="quantity-controls">
+            <button class="quantity-btn minus">-</button>
+            <input type="text" class="quantity-input" value="1" readonly>
+            <button class="quantity-btn plus">+</button>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="btn btn-large add-to-cart">Add to Cart</button>
+          <button class="wishlist-btn"><i class="far fa-heart"></i></button>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <span class="meta-label">SKU:</span>
+            <span>STREET-BS-WHT</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Category:</span>
+            <span>Drop Shoulder</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Tags:</span>
+            <span>Oversized T-Shirt, White Graphic Tee, Streetwear, Brushstroke Print, Modern Clothing, Drop Shoulder</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Tabs -->
+    <div class="product-tabs">
+      <div class="tabs-header">
+        <button class="tab-btn active" data-tab="description">Description</button>
+        <button class="tab-btn" data-tab="specifications">Specifications</button>
+        <button class="tab-btn" data-tab="reviews">Reviews</button>
+        <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+      </div>
+
+      <div class="tab-content active" id="description">
+        <h3>Product Description</h3>
+        <p>Simplify your style without sacrificing edge with The White Canvas Drop Tee. This design centers on a clean, oversized silhouette and a single, impactful graphic that speaks to the heart of street culture.</p>
+        <p>Made from heavyweight, premium white cotton, this tee offers excellent structure and drape, perfect for achieving that sought-after contemporary look. The front features the clean, bold "CABALLERO" chest print.</p>
+        <p>The back showcases a powerful "STREET!" graphic, designed to look like a thick, rough brown brushstroke across the shoulders. Below it, the subtle "MODERN CLOTHING ESTD 2026" print adds a refined, established feel. This shirt is a versatile piece—easy to layer or wear alone—making it an essential foundation for any modern wardrobe. It's comfort, quality, and attitude rolled into one.</p>
+
+        <h3>Features</h3>
+        <ul>
+          <li>Subtle "MODERN CLOTHING ESTD 2026" detail.</li>
+          <li>Relaxed, drop-shoulder cut for a contemporary street silhouette.</li>
+          <li>Oversize fit for everyday wear</li>
+          <li>Double-stitched sleeves for durability</li>
+          <li>Classic Crew Neck that maintains shape</li>
+          <li>Colors stay vibrant</li>
+        </ul>
+      </div>
+
+      <div class="tab-content" id="specifications">
+        <h3>Product Specifications</h3>
+        <table class="specs-table">
+          <tr>
+            <td>Fit</td>
+            <td>Oversized</td>
+          </tr>
+          <tr>
+            <td>Neckline</td>
+            <td>Classic Crew Neck</td>
+          </tr>
+          <tr>
+            <td>Sleeve Type</td>
+            <td>Drop Shoulder</td>
+          </tr>
+          <tr>
+            <td>Care Instructions</td>
+            <td>Hand Wash, Dont Iron On Print</td>
+          </tr>
+          <tr>
+            <td>Origin</td>
+            <td>Designed by Caballero, Made in Pakistan</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="tab-content" id="reviews">
+        <h3>Customer Reviews</h3>
+        <div class="product-rating-summary">
+          <div class="overall-rating">
+            <span class="rating-value">4</span>
+            <div class="stars">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-list">
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-author">Shoaib Ahmed</span>
+            </div>
+            <div class="review-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <p>The oversized fit is absolutely perfect for that baggy street look. The white is crisp and the print is super sharp.</p>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-author">Zaid Faisal</span>
+            </div>
+            <div class="review-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <p>Instant favorite! The minimal "CABALLERO" front and huge "STREET!" back graphic is a great combination.</p>
+          </div>
+
+          <div class="review-item">
+            <div class="review-header">
+              <span class="review-author">Tehreem Faisal</span>
+            </div>
+            <div class="review-rating">
+              <div class="stars">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+            <p>Perfect weight and drape. This shirt is an essential piece for anyone into modern, comfortable streetwear.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-content" id="shipping">
+        <h3>Shipping Information</h3>
+        <p>We offer fast and reliable shipping to get your Caballero products to you as quickly as possible.</p>
+
+        <h4>Domestic Shipping (Pakistan)</h4>
+        <ul>
+          <li>Standard Shipping: 3-5 business days - Rs. 100 (Free on orders over Rs.6000)</li>
+        </ul>
+
+        <h4>International Shipping</h4>
+        <p>We don't ship internationally</p>
+
+        <h3>Returns & Exchanges</h3>
+        <p>We want you to be completely satisfied with your purchase. If you're not happy with your order, we offer a 3-day return policy.</p>
+
+        <h4>Return Policy</h4>
+        <ul>
+          <li>We offer a 3-day return and refund policy to ensure customer satisfaction. Refunds will be accepted only if the item is returned in the same condition as it was delivered. The product must not be worn, washed, damaged, or used in any way, and it should be sent back in its original packaging. An unboxing video along with clear picture proofs of the defect is mandatory for the refund process. All accessories, such as cards, manuals, guides, and any complimentary freebies received with the item, must also be returned. Please note that the item must be physically returned in order to be eligible for a refund.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+        <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Caballero</h3>
+                    <p>Expressing your colorful style with premium T-shirts and drop shoulder shirts. Quality, creativity, and comfort in every thread.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1HthQ8ye9J/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/caballero_era?igsh=cW9rOGltOTZkbzB4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul class="footer-links">
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> T-Shirts</a></li>
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> Drop Shoulder Shirts</a></li>
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> New Arrivals</a></li>
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> Best Sellers</a></li>
+                        <li><a href="product.html"><i class="fas fa-chevron-right"></i> Sale</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                        <li><a href="index.html#faq"><i class="fas fa-chevron-right"></i> Returns & Exchanges</a></li>
+                        <li><a href="index.html#faq"><i class="fas fa-chevron-right"></i> FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fab fa-whatsapp"></i>+92 337-2429808</li>
+                        <li><i class="fas fa-envelope"></i> info@caballero.com</li>
+                        <div class="social-links">
+                        <a href="https://www.facebook.com/share/1HthQ8ye9J/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/caballero_era?igsh=cW9rOGltOTZkbzB4"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Caballero. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fas fa-mobile-alt"></i>
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const hamburgerIcon = hamburger?.querySelector('i');
+        
+        if (hamburger && hamburgerIcon) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                hamburgerIcon.classList.toggle('fa-bars');
+                hamburgerIcon.classList.toggle('fa-times');
+            });
+        }
+        
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                if (hamburgerIcon) {
+                    hamburgerIcon.classList.add('fa-bars');
+                    hamburgerIcon.classList.remove('fa-times');
+                }
+            });
+        });
+        
+        // Product Image Gallery
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('main-product-image');
+        
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                // Remove active class from all thumbnails
+                thumbnails.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked thumbnail
+                thumbnail.classList.add('active');
+                // Change main image
+                mainImage.src = thumbnail.getAttribute('data-image');
+            });
+        });
+        
+        // Size Selection
+        const sizeOptions = document.querySelectorAll('.size-option:not(.disabled)');
+        
+        sizeOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                sizeOptions.forEach(opt => opt.classList.remove('active'));
+                // Add active class to clicked option
+                option.classList.add('active');
+            });
+        });
+        
+        // Quantity Selector
+        const minusBtn = document.querySelector('.quantity-btn.minus');
+        const plusBtn = document.querySelector('.quantity-btn.plus');
+        const quantityInput = document.querySelector('.quantity-input');
+        
+        minusBtn.addEventListener('click', () => {
+            let currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        });
+        
+        plusBtn.addEventListener('click', () => {
+            let currentValue = parseInt(quantityInput.value);
+            if (currentValue >= 1) {
+                // Show pop-up notification when trying to add more than 1
+                showPopupNotification("Out of Stock! Only 1 item per size available.");
+            }
+        });
+        
+        // Product Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons and contents
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = btn.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Wishlist Toggle
+        const wishlistBtn = document.querySelector('.wishlist-btn');
+        const wishlistIcon = wishlistBtn?.querySelector('i');
+        
+        if (wishlistBtn && wishlistIcon) {
+            wishlistBtn.addEventListener('click', () => {
+                wishlistBtn.classList.toggle('active');
+                if (wishlistBtn.classList.contains('active')) {
+                    wishlistIcon.classList.remove('far');
+                    wishlistIcon.classList.add('fas');
+                } else {
+                    wishlistIcon.classList.remove('fas');
+                    wishlistIcon.classList.add('far');
+                }
+            });
+        }
+
+        // Add to Cart functionality
+        const addToCartBtn = document.querySelector('.add-to-cart');
+        
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const quantity = parseInt(document.querySelector('.quantity-input').value);
+                
+                // Check if trying to add more than 1 item
+                if (quantity > 1) {
+                    showPopupNotification("Out of Stock! Only 1 item per size available.");
+                    return;
+                }
+                
+                const productName = document.querySelector('.product-info h1').textContent;
+                const productPriceText = document.querySelector('.product-price').textContent;
+                
+                // Extract price from Pakistani Rupee format
+                let productPrice = 0;
+                try {
+                    const priceMatch = productPriceText.replace(/[Rs.,]/g, '').match(/(\d+)/);
+                    if (priceMatch) {
+                        productPrice = parseFloat(priceMatch[1]);
+                    }
+                } catch (error) {
+                    console.error('Error parsing price:', error);
+                    productPrice = 0;
+                }
+                
+                const selectedSize = document.querySelector('.size-option.active').textContent;
+                const productImage = document.getElementById('main-product-image').src;
+
+                // Get or initialize cart from localStorage
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                
+                // Check if item already exists in cart with same size
+                const existingItemIndex = cart.findIndex(item => 
+                    item.name === productName && 
+                    item.size === selectedSize
+                );
+                
+                if (existingItemIndex > -1) {
+                    // Show pop-up notification if trying to add same size again
+                    showPopupNotification("Out of Stock! Only 1 item per size available.");
+                    return;
+                } else {
+                    // Add new item to cart
+                    cart.push({
+                        name: productName,
+                        price: productPrice,
+                        size: selectedSize,
+                        image: productImage,
+                        quantity: quantity
+                    });
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Show confirmation message
+                const originalText = this.textContent;
+                this.textContent = '✓ Added to Cart!';
+                this.style.background = 'var(--accent2)';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 2000);
+                
+                // Update cart count in header
+                updateCartCount();
+                showCartNotification();
+            });
+        }
+
+        // Update cart count function
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartCountElement = document.getElementById('cart-count');
+            if (cartCountElement) {
+                cartCountElement.textContent = totalItems;
+            }
+        }
+
+        // Show cart notification
+        function showCartNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'popup-notification';
+            notification.innerHTML = '<i class="fas fa-check-circle"></i> Item added to cart!';
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after animation completes
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Show pop-up notification function
+        function showPopupNotification(message) {
+            const notification = document.createElement('div');
+            notification.className = 'popup-notification';
+            notification.innerHTML = `<i class="fas fa-exclamation-circle"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after animation completes
+            setTimeout(() => {
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
+            }, 3000);
+        }
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize cart count on page load
+        document.addEventListener('DOMContentLoaded', updateCartCount);
+    </script>
+</body>
+</html>
